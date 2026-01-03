@@ -6,3 +6,7 @@ const MAX_HISTORY = 8;
 export function getApiKey() {
   return process.env.GROQ_API_KEY || config.get('groqApiKey');
 }
+
+export function setApiKey(key) {
+  config.set('groqApiKey', key);
+}
