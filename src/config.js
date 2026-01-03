@@ -29,3 +29,7 @@ export function addHistoryEntry(entry) {
   while (history.length > MAX_HISTORY) history.shift();
   config.set('history', history);
 }
+
+export function clearHistory() {
+  config.set('history', []);
+}
