@@ -22,3 +22,10 @@ export function getConfigPath() {
 export function getHistory() {
   return config.get('history', []);
 }
+
+export function addHistoryEntry(entry) {
+  const history = getHistory();
+  history.push(entry);
+  while (history.length > MAX_HISTORY) history.shift();
+  config.set('history', history);
+}
