@@ -18,3 +18,7 @@ export function clearApiKey() {
 export function getConfigPath() {
   return config.path;
 }
+
+export function getHistory() {
+  return config.get('history', []);
+}
