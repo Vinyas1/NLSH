@@ -10,3 +10,11 @@ export function getApiKey() {
 export function setApiKey(key) {
   config.set('groqApiKey', key);
 }
+
+export function clearApiKey() {
+  config.delete('groqApiKey');
+}
+
+export function getConfigPath() {
+  return config.path;
+}
