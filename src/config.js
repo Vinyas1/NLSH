@@ -2,3 +2,7 @@ import Conf from 'conf';
 
 const config = new Conf({ projectName: 'nlsh' });
 const MAX_HISTORY = 8;
+
+export function getApiKey() {
+  return process.env.GROQ_API_KEY || config.get('groqApiKey');
+}
