@@ -81,3 +81,19 @@ export async function translateToCommand(naturalLanguage, history = []) {
 
   return completion.choices[0].message.content.trim();
 }
+
+export async function explainCommand(command) {
+  const groq = getClient();
+
+  const completion = await groq.chat.completions.create({
+    model: MODEL,
+    messages: [
+      {
+        role: 'user',
+        content: `Explain this shell command in plain English in 1-2 short sentences. Be concise.\n\nCommand: ${command}`,
+      },
+    ],
+  });
+
+  return completion.choices[0].message.content.trim();
+}
