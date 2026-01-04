@@ -28,5 +28,15 @@ function buildSystemPrompt(history = []) {
     .map((f) => `  - ${f}: ${resolveKnownFolder(f)}`)
     .join('\n');
 
-  return `You are a shell command expert assistant.\nYour job is to convert natural language requests into shell commands.\n\nEnvironment:\n- OS: ${process.platform} (${os.release()})\n- Shell: ${getShellName()}\n- Home: ${os.homedir()}\n- Known folders:\n${folders}`;
+  const recent = history.length
+    ? '\nRecent commands in this session (for context):\n' +
+      history
+        .map(
+          (h, i) =>
+            `${i + 1}. User asked: "${h.query}"\n   Ran: ${h.command}\n   Output:\n   ${h.output || '(no output captured)'}`
+        )
+        .join('\n')
+    : '';
+
+  return `You are a shell command expert assistant.\nYour job is to convert natural language requests into shell commands.\n\nEnvironment:\n- OS: ${process.platform} (${os.release()})\n- Shell: ${getShellName()}\n- Home: ${os.homedir()}\n- Known folders:\n${folders}\n${recent}`;
 }
