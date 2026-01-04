@@ -22,3 +22,11 @@ function resolveKnownFolder(name) {
   if (fs.existsSync(plainCandidate)) return plainCandidate;
   return plainCandidate;
 }
+
+function buildSystemPrompt(history = []) {
+  const folders = ['Desktop', 'Documents', 'Downloads', 'Pictures']
+    .map((f) => `  - ${f}: ${resolveKnownFolder(f)}`)
+    .join('\n');
+
+  return `You are a shell command expert assistant.\nYour job is to convert natural language requests into shell commands.\n\nEnvironment:\n- OS: ${process.platform} (${os.release()})\n- Shell: ${getShellName()}\n- Home: ${os.homedir()}\n- Known folders:\n${folders}`;
+}
