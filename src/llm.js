@@ -66,3 +66,18 @@ function getClient() {
   }
   return new Groq({ apiKey });
 }
+
+export async function translateToCommand(naturalLanguage, history = []) {
+  const groq = getClient();
+
+  const completion = await groq.chat.completions.create({
+    model: MODEL,
+    temperature: 0.1,
+    messages: [
+      { role: 'system', content: buildSystemPrompt(history) },
+      { role: 'user', content: naturalLanguage },
+    ],
+  });
+
+  return completion.choices[0].message.content.trim();
+}
