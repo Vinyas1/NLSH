@@ -58,3 +58,11 @@ Rules:
 - If the request is clearly dangerous (e.g., wipes the disk, deletes system files, rm -rf /), return exactly: UNSAFE
 - If you truly cannot determine a command, return exactly: UNKNOWN`;
 }
+
+function getClient() {
+  const apiKey = getApiKey();
+  if (!apiKey) {
+    throw new Error('No API key found. Run: nlsh login  (or set GROQ_API_KEY env var)');
+  }
+  return new Groq({ apiKey });
+}
