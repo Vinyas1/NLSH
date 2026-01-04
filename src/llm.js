@@ -38,5 +38,23 @@ function buildSystemPrompt(history = []) {
         .join('\n')
     : '';
 
-  return `You are a shell command expert assistant.\nYour job is to convert natural language requests into shell commands.\n\nEnvironment:\n- OS: ${process.platform} (${os.release()})\n- Shell: ${getShellName()}\n- Home: ${os.homedir()}\n- Known folders:\n${folders}\n${recent}`;
+  return `You are a shell command expert assistant.
+Your job is to convert natural language requests into shell commands.
+
+Environment:
+- OS: ${process.platform} (${os.release()})
+- Shell: ${getShellName()}
+- Home: ${os.homedir()}
+- Known folders (use these EXACT paths, they may be redirected e.g. into OneDrive):
+${folders}
+${recent}
+
+Rules:
+- Return ONLY the raw shell command — nothing else
+- No markdown, no backticks, no explanations, no newlines
+- Always use the exact known-folder paths given above when the user refers to Desktop, Documents, Downloads, or Pictures
+- Use the recent command history above to resolve references like "that file", "the one I just listed", "the 3rd item"
+- If the request is ambiguous, pick the most common interpretation
+- If the request is clearly dangerous (e.g., wipes the disk, deletes system files, rm -rf /), return exactly: UNSAFE
+- If you truly cannot determine a command, return exactly: UNKNOWN`;
 }
