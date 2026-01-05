@@ -24,3 +24,27 @@ export function printSuccess(msg) {
 export function printInfo(msg) {
   console.log(chalk.cyan('  ℹ ') + chalk.gray(msg));
 }
+
+export async function askConfirm(message) {
+  const answer = await clack.confirm({ message });
+  if (clack.isCancel(answer)) {
+    clack.cancel('Cancelled.');
+    process.exit(0);
+  }
+  return answer;
+}
+
+export async function askText(message, placeholder) {
+  const answer = await clack.text({ message, placeholder });
+  if (clack.isCancel(answer)) {
+    clack.cancel('Cancelled.');
+    process.exit(0);
+  }
+  return answer;
+}
+
+export function startSpinner(msg) {
+  const s = clack.spinner();
+  s.start(msg);
+  return s;
+}
