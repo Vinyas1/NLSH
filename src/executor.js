@@ -9,7 +9,18 @@ export async function runCommand(command) {
     let result;
 
     if (process.platform === 'win32') {
-      // Windows: write to a temp .cmd file and execute it
+      const scriptPath = join(tmpdir(), `nlsh-${randomUUID()}.cmd`);
+      await writeFile(scriptPath, command, 'utf8');
+
+      try {
+        result = await execa(scriptPath, {
+          stdio: ['inherit', 'pipe', 'pipe'],
+          reject: false,
+          shell: true,
+        });
+      } finally {
+        await unlink(scriptPath).catch(() => {});
+      }
     } else {
       const shell = process.env.SHELL || '/bin/bash';
       result = await execa(shell, ['-c', command], {
@@ -18,7 +29,14 @@ export async function runCommand(command) {
       });
     }
 
-    return { success: true, exitCode: 0, output: '' };
+    if (result.stdout) process.stdout.write(result.stdout + '\n');
+    if (result.stderr) process.stderr.write(result.stderr + '\n');
+
+    return {
+      success: result.exitCode === 0,
+      exitCode: result.exitCode,
+      output: (result.stdout || '') + (result.stderr ? '\n' + result.stderr : ''),
+    };
   } catch (err) {
     return { success: false, error: err.message, output: '' };
   }
