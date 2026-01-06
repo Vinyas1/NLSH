@@ -104,7 +104,6 @@ program
     }
   });
 
-// login command
 program
   .command('login')
   .description('Save your Groq API key')
@@ -120,3 +119,28 @@ program
     printSuccess(`Key saved to: ${getConfigPath()}`);
     outro("You're all set! Try: nlsh \"list files modified today\"");
   });
+
+program
+  .command('logout')
+  .description('Remove your saved Groq API key')
+  .action(() => {
+    clearApiKey();
+    printSuccess('API key removed.');
+  });
+
+program
+  .command('config')
+  .description('Show config file location')
+  .action(() => {
+    printInfo(`Config file: ${getConfigPath()}`);
+  });
+
+program
+  .command('forget')
+  .description('Clear nlsh session history/memory')
+  .action(() => {
+    clearHistory();
+    printSuccess('History cleared.');
+  });
+
+program.parse();
