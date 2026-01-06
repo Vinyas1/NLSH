@@ -54,4 +54,15 @@ program
     }
 
     spinner.stop('Done.');
+
+    if (command === 'UNSAFE') {
+      printError('That request looks dangerous. Refusing to generate a command.');
+      process.exit(1);
+    }
+    if (command === 'UNKNOWN') {
+      printError("Couldn't figure out a command for that. Try rephrasing.");
+      process.exit(1);
+    }
+
+    printCommand(command);
   });
