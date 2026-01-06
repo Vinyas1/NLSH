@@ -103,3 +103,20 @@ program
       printError(`Command exited with code ${exitCode}`);
     }
   });
+
+// login command
+program
+  .command('login')
+  .description('Save your Groq API key')
+  .action(async () => {
+    printBanner();
+    intro('Set up your Groq API key');
+    const key = await askText('Enter your Groq API key', 'gsk_...');
+    if (!key || key.trim().length < 10) {
+      printError('Invalid key.');
+      process.exit(1);
+    }
+    setApiKey(key.trim());
+    printSuccess(`Key saved to: ${getConfigPath()}`);
+    outro("You're all set! Try: nlsh \"list files modified today\"");
+  });
