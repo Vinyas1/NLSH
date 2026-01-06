@@ -65,4 +65,17 @@ program
     }
 
     printCommand(command);
+
+    if (opts.explain) {
+      const explainSpinner = startSpinner('Explaining...');
+      const explanation = await explainCommand(command);
+      explainSpinner.stop('');
+      printInfo(explanation);
+      console.log();
+    }
+
+    if (opts.dry) {
+      printInfo('Dry run — command not executed.');
+      process.exit(0);
+    }
   });
