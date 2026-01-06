@@ -78,4 +78,28 @@ program
       printInfo('Dry run — command not executed.');
       process.exit(0);
     }
+
+    const shouldRun = opts.yes || await askConfirm('Run this command?');
+
+    if (!shouldRun) {
+      printInfo('Skipped.');
+      process.exit(0);
+    }
+
+    console.log();
+
+    const { success, exitCode, output } = await runCommand(command);
+
+    addHistoryEntry({
+      query,
+      command,
+      cwd: process.cwd(),
+      output: (output || '').slice(0, 2000),
+    });
+
+    if (success) {
+      printSuccess(`Done (exit ${exitCode})`);
+    } else {
+      printError(`Command exited with code ${exitCode}`);
+    }
   });
