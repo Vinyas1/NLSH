@@ -16,3 +16,10 @@ import {
   askText,
   startSpinner,
 } from './ui.js';
+
+const program = new Command();
+
+program
+  .name('nlsh')
+  .description('Natural language shell commands, powered by Groq AI')
+  .version('0.1.0');
