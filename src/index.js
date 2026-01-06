@@ -36,4 +36,22 @@ program
     if (!query) {
       query = await askText('What do you want to do?', 'e.g. list all .js files modified today');
     }
+
+    if (!getApiKey()) {
+      printError('No API key found. Run: nlsh login (or set GROQ_API_KEY)');
+      process.exit(1);
+    }
+
+    const spinner = startSpinner('Thinking...');
+
+    let command;
+    try {
+      command = await translateToCommand(query, getHistory());
+    } catch (err) {
+      spinner.stop('Failed.');
+      printError(err.message);
+      process.exit(1);
+    }
+
+    spinner.stop('Done.');
   });
