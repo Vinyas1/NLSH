@@ -105,6 +105,4 @@ nlsh --yes "list files sorted by size"
 
 ---
 
-## License
 
-MIT
